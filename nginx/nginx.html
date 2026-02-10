@@ -1,0 +1,20 @@
+{{ $lineLength := 50 }}
+{{ $sizeLength := 19 }}
+<html>
+<head>
+    <title>Index of {{html .Path}}{{if ne .Path "/"}}/{{end}}</title>
+</head>
+<body>
+<h1>Index of {{html .Path}}{{if ne .Path "/"}}/{{end}}</h1>
+<hr>
+<pre>
+<a href="../">../</a>
+{{ range .Items}}
+{{- $name := .Name -}}
+{{- $size := printf "%d" .Size -}}
+<a href="{{html .URL}}">{{html $name}}</a>{{printf "%*s" (sub $lineLength (len $name)) ""}} {{.HumanModTime "02-Jan-2006 15:04"}} {{if .IsDir}}{{printf "%*s" (sub $sizeLength 1) ""}}-{{else}}{{printf "%*s" (sub $sizeLength (len $size)) ""}}{{$size}}{{end}}
+{{ end -}}
+</pre>
+<hr>
+</body>
+</html>
