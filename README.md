@@ -18,3 +18,9 @@ www.example.com {
 	root * /var/www/html
 }
 ```
+
+## NGINX
+
+Located at the `nginx` subfolder.
+
+![](resources/nginx.png)
